@@ -120,6 +120,7 @@ export const demos: Demo[] = [
     tagline: 'Finds answers across company documents in plain language.',
     technologies: ['LLM', 'RAG'],
     industries: ['Cross-industry', 'Education'],
+    featured: true,
     // Live: cleared by the team (confirmed 2026-12-07); matches the CMS.
     status: 'live',
     clearance_confirmed: true,
@@ -192,6 +193,7 @@ export const demos: Demo[] = [
     tagline: 'Turns health records and reports into clear, usable insights.',
     technologies: ['Generative AI', 'LLM', 'AI/ML'],
     industries: ['Healthcare'],
+    featured: true,
     // Live: cleared by the team (confirmed 2026-12-07); matches the CMS.
     status: 'live',
     clearance_confirmed: true,
