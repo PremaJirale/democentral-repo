@@ -146,6 +146,10 @@
 .dp-product.dp-product-solo{grid-template-columns:1fr}
 .dp-pcard h3{font-size:17px;margin-top:6px}
 
+/* 5 cards in one row on desktop (3 + 2 on tablet, 1 column on phones: see RESPONSIVE) */
+.dp-grid5{display:grid;grid-template-columns:repeat(5,1fr);gap:16px;margin-top:40px}
+.dp-inds + .dp-grid5{margin-top:20px}
+
 /* how it works: numbered steps */
 .dp-step{background:var(--surface);border:1px solid var(--line);border-top:4px solid var(--green);border-radius:16px;padding:24px}
 .dp-stepn{width:40px;height:40px;border-radius:50%;background:var(--green);color:#fff;display:grid;place-items:center;font-weight:800;font-size:15px}
@@ -154,6 +158,9 @@
 
 /* business value: big metric */
 .dp-vgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:20px;margin-top:40px}
+.dp-vgrid.dp-vgrid5{grid-template-columns:repeat(5,1fr)}
+/* 5 cards on a small laptop are narrow: a slightly smaller metric still fits on one line */
+@media (max-width:1240px) and (min-width:1025px){.dp-vgrid5 .dp-metric{font-size:22px;letter-spacing:-.5px}}
 .dp-vcard{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:24px}
 .dp-metric{font-size:28px;font-weight:800;letter-spacing:-.8px;line-height:1.1;color:var(--green);white-space:nowrap}
 .dark .dp-metric{color:#8fd35a}
@@ -172,6 +179,27 @@
 .dp-ucard p{color:var(--muted);font-size:14.5px;line-height:1.55;margin-top:6px}
 .dp-inds + .dp-grid4{margin-top:20px}
 
+/* product box: stat tiles (in the right column when there is no picture, else under the text) */
+.dp-stats{display:grid;grid-template-columns:repeat(2,1fr);gap:14px;position:relative;z-index:1}
+.dp-product > div > .dp-stats{grid-template-columns:repeat(4,1fr);margin-top:22px}
+.dp-stat{background:var(--tint);border-radius:16px;padding:18px 20px}
+.dp-stat b{display:block;font-size:30px;font-weight:800;letter-spacing:-.8px;line-height:1.1;color:var(--green)}
+.dark .dp-stat b{color:#8fd35a}
+.dp-stat span{display:block;font-size:13.5px;font-weight:600;color:var(--muted);margin-top:4px}
+
+/* agents: one card per AI agent */
+.dp-agent{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:22px}
+.dp-agent h3{font-size:16.5px}
+.dp-role{display:inline-block;margin-top:8px;font-size:12px;font-weight:700;padding:4px 10px;border-radius:999px;background:#fdf1c8;color:#7a5b00}
+.dark .dp-role{background:rgba(242,183,5,.16);color:var(--yellow)}
+.dp-agent p{color:var(--muted);font-size:14.5px;line-height:1.55;margin-top:10px}
+
+/* what's next: simple list */
+.dp-roadmap{list-style:none;display:grid;grid-template-columns:repeat(2,1fr);gap:14px;margin-top:32px}
+.dp-roadmap li{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:16px 18px;display:flex;gap:14px;align-items:flex-start;font-size:15px;line-height:1.55}
+.dp-roadmap li span{width:30px;height:30px;border-radius:50%;background:var(--tint);color:var(--green);display:grid;place-items:center;flex:none}
+.dark .dp-roadmap li span{color:#8fd35a}
+
 /* "Details coming soon" page (not in the design: a simple page for demos without detail content yet) */
 .dp-soonpage{min-height:100vh;display:flex;flex-direction:column}
 .dp-soonpage .dp-hero{flex:1}
@@ -187,6 +215,7 @@
   .dp-grid3{grid-template-columns:repeat(2,1fr)}
   .dp-product,.dp-highlight{grid-template-columns:1fr}
   .dp-inds{grid-template-columns:repeat(3,1fr)}
+  .dp-grid5,.dp-vgrid.dp-vgrid5{grid-template-columns:repeat(3,1fr)}
 }
 @media (max-width:640px){
   .dp-brand>div{display:none}
@@ -195,7 +224,7 @@
   .dp-hero .dp-lead{font-size:16px}
   .dp-s{padding:56px 0}
   .dp h2{font-size:28px}
-  .dp-grid4,.dp-grid3{grid-template-columns:1fr}
+  .dp-grid4,.dp-grid3,.dp-grid5,.dp-vgrid.dp-vgrid5{grid-template-columns:1fr}
   .dp-inds{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
   .dp-ind{padding:12px;gap:10px;font-size:14px}
   .dp-ind span{width:36px;height:36px}
@@ -203,4 +232,18 @@
   .dp-highlight h2{font-size:32px}
   .dp-cta{padding:40px 22px}
   .dp-footer .dp-wrap{flex-direction:column;align-items:flex-start}
+  .dp-product > div > .dp-stats{grid-template-columns:repeat(2,1fr)}
+  .dp-roadmap{grid-template-columns:1fr}
 }
+
+/* ---------- Card grids: columns picked per grid so no card is left alone on the last row ----------
+   DemoDetailPage sets --cols-d (desktop), --cols-t (tablet, up to 1024px) and --cols-p (phone, up to 640px)
+   from the number of cards. These rules come last so they win over the fixed column counts above. */
+.dp .dp-cols{grid-template-columns:repeat(var(--cols-d),1fr)}
+@media (max-width:1024px){ .dp .dp-cols{grid-template-columns:repeat(var(--cols-t),1fr)} }
+@media (max-width:640px){ .dp .dp-cols{grid-template-columns:repeat(var(--cols-p),1fr)} }
+
+/* Where it fits: the industry tags from the CMS, above the use cases. */
+.dp-fittags{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}
+.dp-fittags .dp-chip{background:var(--surface);border:1px solid var(--line)}
+.dp-fittags + .dp-cols{margin-top:24px}

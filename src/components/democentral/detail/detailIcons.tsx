@@ -28,21 +28,25 @@ const PATHS = {
   search: '<circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/>',
   sparkles: '<path d="M12 3l1.8 4.9L19 9.5l-5.2 1.6L12 16l-1.8-4.9L5 9.5l5.2-1.6z"/><path d="M19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8z"/>',
   layers: '<path d="M12 3l9 5-9 5-9-5z"/><path d="M3 13l9 5 9-5"/><path d="M3 17.5l9 5 9-5" opacity=".5"/>',
+  // Added for Cash Flow AI Agents, same outline style:
+  bolt: '<path d="M13 2L4 14h7l-1 8 9-12h-7z"/>',
+  mail: '<rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/>',
+  chart: '<path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/>',
+  signal: '<path d="M2 20h.01M7 20v-4M12 20v-8M17 20V8M22 4v16"/>',
+  factory: '<path d="M3 21V10l6 4V10l6 4V6h6v15z"/><path d="M7 17h2M12 17h2M17 17h2"/>',
+  // Added for the draft detail pages (computer vision, agriculture, maintenance), same outline style:
+  leaf: '<path d="M5 19c0-8 5-14 15-15-1 10-7 15-15 15z"/><path d="M5 19l7-7"/>',
+  satellite: '<path d="M12 8l4 4-4 4-4-4z"/><path d="M3 7l4-4 3 3-4 4zM21 17l-4 4-3-3 4-4z"/><path d="M16 3a5 5 0 015 5"/>',
+  ruler: '<path d="M3 17L17 3l4 4L7 21z"/><path d="M7 13l2 2M10 10l2 2M13 7l2 2"/>',
+  plan: '<rect x="3" y="3" width="18" height="18" rx="1"/><path d="M3 12h7v9M14 3v6h7M14 15h7"/>',
+  hardhat: '<path d="M3 17h18v2H3z"/><path d="M5 17v-2a7 7 0 0114 0v2"/><path d="M10 15V8h4v7"/>',
+  camera: '<path d="M3 8l13-4 2 6-13 4z"/><path d="M9 12.5l1 4.5H5M18 7.5l3-1v4l-3 1"/>',
+  box: '<path d="M3 7l9-4 9 4v10l-9 4-9-4z"/><path d="M3 7l9 4 9-4M12 11v10"/>',
+  eye: '<path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/>',
+  wrench: '<path d="M20 6l-3 3-2.5-.5L14 6l3-3a5 5 0 00-6.3 6.3L3.5 16.5a2.1 2.1 0 003 3l7.2-7.2A5 5 0 0020 6z"/>',
 } as const
 
 export type DetailIconName = keyof typeof PATHS
-
-/** Icon for each industry application tile (from the design's IND_ICON list). Unknown names get "doc". */
-export const APPLICATION_ICON: Record<string, DetailIconName> = {
-  Finance: 'coins',
-  Legal: 'gavel',
-  Insurance: 'shield',
-  Healthcare: 'heart',
-  Logistics: 'truck',
-  Retail: 'cart',
-  Compliance: 'clip',
-  Banking: 'bank',
-}
 
 export function DetailIcon({ name, size = 22 }: { name: DetailIconName; size?: number }) {
   return (

@@ -54,7 +54,7 @@ You need: Node.js, pnpm and Docker Desktop (running).
    It is safe to run again: demos that already exist are skipped.
 
 7. **Check**: open `http://localhost:3000`. The catalog shows **"Showing 18 of 18 demos"**.
-   All 18 are "Coming Soon". Clicking a card opens its page at `/demos/<slug>`: Intelligent Document Automation and AI Search Engine have full detail pages, the others show "Details coming soon".
+   All 18 are "Coming Soon". Clicking a card opens its full detail page at `/demos/<slug>`. Every page uses the same template; the content lives in `src/data/demoDetails.ts`.
 
 ---
 

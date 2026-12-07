@@ -6,7 +6,7 @@
 // Demos come in as a prop (from src/app/(site)/page.tsx), so later they can come from the CMS
 // without changing this file.
 
-import React, { useCallback, useEffect, useRef, useState } from 'react'
+import React, { useCallback, useRef, useState, useSyncExternalStore } from 'react'
 
 import {
   countIndustries,
@@ -36,6 +36,16 @@ import { LoginModal } from './LoginModal'
 
 // The key used to remember light/dark mode in the browser (also read in src/app/(site)/layout.tsx).
 const THEME_KEY = 'dc-theme'
+
+// Dark mode is the "dark" class on <html> (set early by the layout from the saved choice).
+// useSyncExternalStore reads it and re-reads it whenever that class changes.
+function subscribeToTheme(onChange: () => void) {
+  const observer = new MutationObserver(onChange)
+  observer.observe(document.documentElement, { attributes: true, attributeFilter: ['class'] })
+  return () => observer.disconnect()
+}
+const isDarkNow = () => document.documentElement.classList.contains('dark')
+const isDarkOnServer = () => false // the server cannot know the saved choice
 
 // Fixed design content (not demo data).
 const CATEGORIES = [
@@ -100,22 +110,16 @@ export function LandingPage({ demos }: Props) {
   const closeLogin = useCallback(() => setLogin({ open: false }), [])
 
   // Dark mode: the "dark" class on <html> switches the colours (see .dark in site.css).
-  const [dark, setDark] = useState(false)
-
-  // On first load, read whether the layout already switched to dark (saved from a previous visit).
-  useEffect(() => {
-    setDark(document.documentElement.classList.contains('dark'))
-  }, [])
+  const dark = useSyncExternalStore(subscribeToTheme, isDarkNow, isDarkOnServer)
 
   function toggleDark() {
     const next = !dark
-    document.documentElement.classList.toggle('dark', next)
+    document.documentElement.classList.toggle('dark', next) // `dark` updates by itself (see above)
     try {
       localStorage.setItem(THEME_KEY, next ? 'dark' : 'light')
     } catch {
       // Storage can be blocked (e.g. private mode); dark mode still works for this visit.
     }
-    setDark(next)
   }
 
   return (
