@@ -15,6 +15,7 @@ import { Header } from './Header/config'
 import { plugins } from './plugins'
 import { defaultLexical } from '@/fields/defaultLexical'
 import { getServerSideURL } from './utilities/getURL'
+import { migrations } from './migrations'
 
 const filename = fileURLToPath(import.meta.url)
 const dirname = path.dirname(filename)
@@ -71,6 +72,9 @@ export default buildConfig({
     pool: {
       connectionString: process.env.DATABASE_URL || '',
     },
+    // Production (NODE_ENV=production) never auto-pushes the schema: it applies these migrations on start.
+    // After changing collections/fields locally, run `pnpm payload migrate:create <name>` and commit src/migrations.
+    prodMigrations: migrations,
   }),
   collections: [Pages, Posts, Media, Categories, Users, Demos],
   cors: [getServerSideURL()].filter(Boolean),
