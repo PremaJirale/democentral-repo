@@ -7,6 +7,7 @@ import { select } from 'payload/shared'
 
 import { authenticated } from '../access/authenticated'
 import { authenticatedOrPublished } from '../access/authenticatedOrPublished'
+import { contentStatusField, demoDetailTabs } from './demoDetailFields'
 import {
   DEMO_STATUSES,
   INDUSTRIES,
@@ -42,70 +43,85 @@ export const Demos: CollectionConfig = {
 
   fields: [
     {
-      name: 'slug',
-      type: 'text',
-      required: true,
-      unique: true,
-      index: true,
-      admin: { description: 'Used in the web address, e.g. vision-count-ai' },
+      type: 'tabs',
+      tabs: [
+        {
+          // The demo's own fields (unchanged). An unnamed tab does not change how they are stored.
+          label: 'Demo',
+          fields: [
+            {
+              name: 'slug',
+              type: 'text',
+              required: true,
+              unique: true,
+              index: true,
+              admin: { description: 'Used in the web address, e.g. vision-count-ai' },
+            },
+            { name: 'name', type: 'text', required: true },
+            { name: 'tagline', type: 'text', required: true },
+            {
+              name: 'technologies',
+              type: 'select',
+              hasMany: true,
+              options: [...TECHNOLOGIES],
+              // Select fields have no "max" setting, so we check it ourselves,
+              // then let Payload run its normal select check (valid options, etc.).
+              validate: (value, args) => {
+                if (Array.isArray(value) && value.length > MAX_TECHNOLOGIES) {
+                  return `Pick at most ${MAX_TECHNOLOGIES} technologies.`
+                }
+                return select(value, args)
+              },
+            },
+            {
+              name: 'industries',
+              type: 'select',
+              hasMany: true,
+              options: [...INDUSTRIES],
+            },
+            {
+              // Our own catalog status. Not the same as Payload's draft/published `_status`.
+              name: 'status',
+              type: 'select',
+              hasMany: false, // one value only (needed so TypeScript understands the check below)
+              // Database name for this list of values. Without it, Postgres would call it
+              // "enum_demos_status", the SAME name Payload uses for its own draft/published `_status`,
+              // and the two would clash. Gives "enum_demos_catalog_status" (and a matching one for drafts).
+              enumName: ({ tableName }) => `enum_${tableName}_catalog_status`,
+              options: [...DEMO_STATUSES],
+              defaultValue: 'coming_soon',
+              required: true,
+              // Rule: a demo cannot be published as 'live' until clearance is confirmed.
+              validate: (value, args) => {
+                const clearance = (
+                  args.siblingData as { clearance_confirmed?: boolean } | undefined
+                )?.clearance_confirmed
+                if (value === 'live' && !clearance) {
+                  return 'A demo can only be \'live\' when "clearance confirmed" is ticked.'
+                }
+                return select(value, args)
+              },
+            },
+            { name: 'featured', type: 'checkbox', defaultValue: false },
+            { name: 'clearance_confirmed', type: 'checkbox', defaultValue: false },
+            { name: 'noindex', type: 'checkbox', defaultValue: false },
+            { name: 'demo_url', type: 'text' },
+            { name: 'video_url', type: 'text' },
+            { name: 'brochure_url', type: 'text' },
+            { name: 'redirect_from', type: 'text' },
+            {
+              name: 'lead_capture',
+              type: 'select',
+              options: [...LEAD_CAPTURE_OPTIONS],
+              defaultValue: 'required',
+              required: true,
+            },
+          ],
+        },
+        // The detail page content (src/collections/demoDetailFields.ts).
+        ...demoDetailTabs,
+      ],
     },
-    { name: 'name', type: 'text', required: true },
-    { name: 'tagline', type: 'text', required: true },
-    {
-      name: 'technologies',
-      type: 'select',
-      hasMany: true,
-      options: [...TECHNOLOGIES],
-      // Select fields have no "max" setting, so we check it ourselves,
-      // then let Payload run its normal select check (valid options, etc.).
-      validate: (value, args) => {
-        if (Array.isArray(value) && value.length > MAX_TECHNOLOGIES) {
-          return `Pick at most ${MAX_TECHNOLOGIES} technologies.`
-        }
-        return select(value, args)
-      },
-    },
-    {
-      name: 'industries',
-      type: 'select',
-      hasMany: true,
-      options: [...INDUSTRIES],
-    },
-    {
-      // Our own catalog status. Not the same as Payload's draft/published `_status`.
-      name: 'status',
-      type: 'select',
-      hasMany: false, // one value only (needed so TypeScript understands the check below)
-      // Database name for this list of values. Without it, Postgres would call it
-      // "enum_demos_status", the SAME name Payload uses for its own draft/published `_status`,
-      // and the two would clash. Gives "enum_demos_catalog_status" (and a matching one for drafts).
-      enumName: ({ tableName }) => `enum_${tableName}_catalog_status`,
-      options: [...DEMO_STATUSES],
-      defaultValue: 'coming_soon',
-      required: true,
-      // Rule: a demo cannot be published as 'live' until clearance is confirmed.
-      validate: (value, args) => {
-        const clearance = (args.siblingData as { clearance_confirmed?: boolean } | undefined)
-          ?.clearance_confirmed
-        if (value === 'live' && !clearance) {
-          return "A demo can only be 'live' when \"clearance confirmed\" is ticked."
-        }
-        return select(value, args)
-      },
-    },
-    { name: 'featured', type: 'checkbox', defaultValue: false },
-    { name: 'clearance_confirmed', type: 'checkbox', defaultValue: false },
-    { name: 'noindex', type: 'checkbox', defaultValue: false },
-    { name: 'demo_url', type: 'text' },
-    { name: 'video_url', type: 'text' },
-    { name: 'brochure_url', type: 'text' },
-    { name: 'redirect_from', type: 'text' },
-    {
-      name: 'lead_capture',
-      type: 'select',
-      options: [...LEAD_CAPTURE_OPTIONS],
-      defaultValue: 'required',
-      required: true,
-    },
+    contentStatusField,
   ],
 }

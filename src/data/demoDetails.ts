@@ -24,8 +24,8 @@ type Card = { title: string; text: string }
 
 export type DemoDetail = {
   /** Not shown to visitors. 'approved-pending': real content, numbers still need marketing approval.
-   *  'draft': written by us, needs real content and marketing approval. */
-  contentStatus: 'draft' | 'approved-pending'
+   *  'draft': written by us, needs real content and marketing approval. 'approved': ready (set in /admin). */
+  contentStatus: 'draft' | 'approved-pending' | 'approved'
   /** 1 HERO: the icon next to the demo name, and the summary under it. */
   heroIcon: DetailIconName
   overview: string

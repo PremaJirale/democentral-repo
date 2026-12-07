@@ -817,6 +817,188 @@ export interface Demo {
   brochure_url?: string | null;
   redirect_from?: string | null;
   lead_capture: 'required' | 'optional' | 'off';
+  /**
+   * The icon next to the demo name at the top of the page.
+   */
+  heroIcon:
+    | 'upload'
+    | 'folder'
+    | 'cloud'
+    | 'calendar'
+    | 'check'
+    | 'export'
+    | 'chat'
+    | 'db'
+    | 'users'
+    | 'shield'
+    | 'tag'
+    | 'lock'
+    | 'doc'
+    | 'coins'
+    | 'gavel'
+    | 'heart'
+    | 'truck'
+    | 'cart'
+    | 'clip'
+    | 'bank'
+    | 'search'
+    | 'sparkles'
+    | 'layers'
+    | 'bolt'
+    | 'mail'
+    | 'chart'
+    | 'signal'
+    | 'factory'
+    | 'leaf'
+    | 'satellite'
+    | 'ruler'
+    | 'plan'
+    | 'hardhat'
+    | 'camera'
+    | 'box'
+    | 'eye'
+    | 'wrench';
+  /**
+   * The summary under the demo name. 2 to 3 short sentences, max 60 words.
+   */
+  overview: string;
+  product: {
+    /**
+     * The small green label.
+     */
+    badge: string;
+    title: string;
+    /**
+     * Max 35 words.
+     */
+    text: string;
+    /**
+     * Exactly 4 tiles (shown 2 + 2), e.g. "95%+" / "Accuracy".
+     */
+    stats: {
+      value: string;
+      label: string;
+      id?: string | null;
+    }[];
+  };
+  /**
+   * Exactly 4. Title max 5 words; text one sentence, max 20 words.
+   */
+  problems: {
+    title: string;
+    text: string;
+    id?: string | null;
+  }[];
+  /**
+   * Exactly 4. Title max 5 words; text one sentence, max 20 words.
+   */
+  solutions: {
+    title: string;
+    text: string;
+    id?: string | null;
+  }[];
+  /**
+   * Exactly 4 numbered steps. Title max 5 words; text one sentence, max 20 words.
+   */
+  steps: {
+    title: string;
+    text: string;
+    id?: string | null;
+  }[];
+  /**
+   * Optional short line under the Agents heading.
+   */
+  agentsIntro?: string | null;
+  /**
+   * Only for demos tagged "Agentic AI": exactly 4 agents, or none.
+   */
+  agents?:
+    | {
+        name: string;
+        role: string;
+        text: string;
+        id?: string | null;
+      }[]
+    | null;
+  /**
+   * Exactly 6. Title max 5 words; text one sentence, max 20 words.
+   */
+  features: {
+    icon:
+      | 'upload'
+      | 'folder'
+      | 'cloud'
+      | 'calendar'
+      | 'check'
+      | 'export'
+      | 'chat'
+      | 'db'
+      | 'users'
+      | 'shield'
+      | 'tag'
+      | 'lock'
+      | 'doc'
+      | 'coins'
+      | 'gavel'
+      | 'heart'
+      | 'truck'
+      | 'cart'
+      | 'clip'
+      | 'bank'
+      | 'search'
+      | 'sparkles'
+      | 'layers'
+      | 'bolt'
+      | 'mail'
+      | 'chart'
+      | 'signal'
+      | 'factory'
+      | 'leaf'
+      | 'satellite'
+      | 'ruler'
+      | 'plan'
+      | 'hardhat'
+      | 'camera'
+      | 'box'
+      | 'eye'
+      | 'wrench';
+    title: string;
+    text: string;
+    id?: string | null;
+  }[];
+  /**
+   * Exactly 4, e.g. metric "70%", title "Time saved", one sentence of text.
+   */
+  businessValue: {
+    metric: string;
+    title: string;
+    text: string;
+    id?: string | null;
+  }[];
+  /**
+   * Exactly 4. The industry tags above them come from the Industries field.
+   */
+  useCases: {
+    title: string;
+    text: string;
+    id?: string | null;
+  }[];
+  /**
+   * Exactly 6, e.g. name "ChromaDB", role "Vector database".
+   */
+  techStack: {
+    name: string;
+    role: string;
+    id?: string | null;
+  }[];
+  /**
+   * The small line in the "Demo walkthrough" box, e.g. "4 min 37 s walkthrough". The heading itself is the same on every page.
+   */
+  videoLength: string;
+  /**
+   * For the team only. Never shown on the website.
+   */
+  contentStatus: 'draft' | 'approved-pending' | 'approved';
   updatedAt: string;
   createdAt: string;
   _status?: ('draft' | 'published') | null;
@@ -1420,6 +1602,84 @@ export interface DemosSelect<T extends boolean = true> {
   brochure_url?: T;
   redirect_from?: T;
   lead_capture?: T;
+  heroIcon?: T;
+  overview?: T;
+  product?:
+    | T
+    | {
+        badge?: T;
+        title?: T;
+        text?: T;
+        stats?:
+          | T
+          | {
+              value?: T;
+              label?: T;
+              id?: T;
+            };
+      };
+  problems?:
+    | T
+    | {
+        title?: T;
+        text?: T;
+        id?: T;
+      };
+  solutions?:
+    | T
+    | {
+        title?: T;
+        text?: T;
+        id?: T;
+      };
+  steps?:
+    | T
+    | {
+        title?: T;
+        text?: T;
+        id?: T;
+      };
+  agentsIntro?: T;
+  agents?:
+    | T
+    | {
+        name?: T;
+        role?: T;
+        text?: T;
+        id?: T;
+      };
+  features?:
+    | T
+    | {
+        icon?: T;
+        title?: T;
+        text?: T;
+        id?: T;
+      };
+  businessValue?:
+    | T
+    | {
+        metric?: T;
+        title?: T;
+        text?: T;
+        id?: T;
+      };
+  useCases?:
+    | T
+    | {
+        title?: T;
+        text?: T;
+        id?: T;
+      };
+  techStack?:
+    | T
+    | {
+        name?: T;
+        role?: T;
+        id?: T;
+      };
+  videoLength?: T;
+  contentStatus?: T;
   updatedAt?: T;
   createdAt?: T;
   _status?: T;

@@ -51,10 +51,10 @@ You need: Node.js, pnpm and Docker Desktop (running).
    pnpm seed:demos
    ```
 
-   It is safe to run again: demos that already exist are skipped.
+   This loads each demo together with its detail page content. It is safe to run again: demos that already exist are skipped, so edits made in /admin are kept. (A demo loaded by an older version of this script, with empty detail tabs, only gets its detail content added.)
 
 7. **Check**: open `http://localhost:3000`. The catalog shows **"Showing 18 of 18 demos"**.
-   All 18 are "Coming Soon". Clicking a card opens its full detail page at `/demos/<slug>`. Every page uses the same template; the content lives in `src/data/demoDetails.ts`.
+   All 18 are "Coming Soon". Clicking a card opens its full detail page at `/demos/<slug>`. Every page uses the same template; the content is edited in /admin (open a demo: the tabs after "Demo"). `src/data/demoDetails.ts` is only the starting content for the seed.
 
 ---
 
