@@ -1,0 +1,68 @@
+# DemoCentral production stack: the Next.js + Payload app and its own private Postgres.
+# Run from the repo root via deploy/build.sh (first deploy and every redeploy). Settings and secrets: deploy/.env
+# (created by deploy/make-env.sh, never committed). See deploy/DEPLOY.md.
+name: democentral
+
+services:
+  db:
+    image: postgres:16-alpine
+    container_name: democentral-db
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: democentral
+      POSTGRES_PASSWORD: ${DB_PASSWORD:?set DB_PASSWORD in deploy/.env}
+      POSTGRES_DB: democentral
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    networks: [internal]              # no published port: only the app (and the build container) can reach it
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U democentral -d democentral"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+    deploy:
+      resources:
+        limits: { cpus: "0.50", memory: 512M }
+
+  app:
+    build:
+      context: ..
+      dockerfile: deploy/Dockerfile
+    image: democentral:latest
+    container_name: democentral
+    restart: unless-stopped
+    env_file: .env
+    environment:
+      NODE_ENV: production
+      PORT: "3000"
+      HOSTNAME: 0.0.0.0
+    ports:
+      - "${DEMOCENTRAL_PORT:-8232}:3000"
+    volumes:
+      - media:/app/public/media       # files uploaded in /admin (Media collection)
+    networks: [internal]
+    depends_on:
+      db:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD-SHELL", "wget -q -O /dev/null http://127.0.0.1:3000/ || exit 1"]
+      interval: 30s
+      timeout: 10s
+      start_period: 40s
+      retries: 3
+    deploy:
+      resources:
+        limits: { cpus: "1.00", memory: 1G }
+
+networks:
+  internal:
+    # Explicit subnet: the shared server's automatic Docker address pools are used up, and other projects there
+    # take explicit /24s numbered upwards from 10.89.0.0. Change it if it clashes on another host
+    # (check: docker network inspect $(docker network ls -q) --format '{{range .IPAM.Config}}{{.Subnet}}{{end}}').
+    ipam:
+      config:
+        - subnet: ${DEMOCENTRAL_SUBNET:-10.102.0.0/24}
+
+volumes:
+  pgdata: {}
+  media: {}

@@ -1,0 +1,6 @@
+# Build context for deploy/Dockerfile: only the prebuilt output and public assets (not node_modules or sources).
+*
+!.next/standalone
+!.next/static
+!public
+public/media
