@@ -6,7 +6,7 @@ import type { Demo, Industry, Technology } from '@/types/demo'
 //
 // TODO: the taglines of the first 5 demos come from the first approved design.
 //       The other 13 taglines are DRAFTS written from the doc's notes: marketing must approve them.
-// clearance_confirmed: true only for the 3 live demos the team cleared (2026-12-07).
+// All 18 demos are 'coming_soon', with no demo link and clearance not confirmed (decided 2026-12-07).
 // TODO: confirm `lead_capture` values with the team; the design does not say, so these are placeholders.
 
 /** Builds one demo with the shared placeholder values, so each entry below stays short. */
@@ -23,7 +23,7 @@ function demo(d: {
 }): Demo {
   return {
     status: 'coming_soon',
-    clearance_confirmed: false, // not cleared unless the entry below says so
+    clearance_confirmed: false,
     lead_capture: 'required', // TODO: placeholder
     noindex: false,
     ...d,
@@ -121,10 +121,6 @@ export const demos: Demo[] = [
     technologies: ['LLM', 'RAG'],
     industries: ['Cross-industry', 'Education'],
     featured: true,
-    // Live: cleared by the team (confirmed 2026-12-07); matches the CMS.
-    status: 'live',
-    clearance_confirmed: true,
-    demo_url: 'https://democentral.ai/demo/ai-search-engine',
   }),
   demo({
     slug: 'cash-flow-ai-agents',
@@ -133,10 +129,6 @@ export const demos: Demo[] = [
     technologies: ['Agentic AI', 'LLM', 'RAG'],
     industries: ['Financial Services', 'Manufacturing', 'Supply Chain and Distribution'],
     featured: true,
-    // Live: cleared by the team (confirmed 2026-12-07); matches the CMS.
-    status: 'live',
-    clearance_confirmed: true,
-    demo_url: 'https://democentral.ai/demo/cash-flow-ai-agents',
   }),
   demo({
     slug: 'fin-research-ai-agents',
@@ -194,9 +186,5 @@ export const demos: Demo[] = [
     technologies: ['Generative AI', 'LLM', 'AI/ML'],
     industries: ['Healthcare'],
     featured: true,
-    // Live: cleared by the team (confirmed 2026-12-07); matches the CMS.
-    status: 'live',
-    clearance_confirmed: true,
-    demo_url: 'https://democentral.ai/demo/health-intel-ai',
   }),
 ]

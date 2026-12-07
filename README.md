@@ -54,7 +54,7 @@ You need: Node.js, pnpm and Docker Desktop (running).
    It is safe to run again: demos that already exist are skipped.
 
 7. **Check**: open `http://localhost:3000`. The catalog shows **"Showing 18 of 18 demos"**.
-   AI Search Engine, Cash Flow AI Agents and Health Intel AI are live: clicking their cards opens the demo page in a new tab.
+   All 18 are "Coming Soon". Clicking a card opens its page at `/demos/<slug>`: Intelligent Document Automation and AI Search Engine have full detail pages, the others show "Details coming soon".
 
 ---
 

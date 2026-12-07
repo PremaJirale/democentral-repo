@@ -1,12 +1,12 @@
 // One demo card in the Solutions Catalog (the smaller card from DemoCentral_18_demos.html).
 // Shows: picture, up to 3 technology tags, name, tagline, 2 industries plus "+N".
-// Every card has an "Explore" button.
+// Every card opens the demo's detail page (/demos/<slug>), in the same tab:
+// the whole card is clickable, and its "Explore" button is that same link.
 // - 'coming_soon' demos also show the yellow "Coming Soon" badge.
-// - 'live' demos WITH a demo_url: the whole card (and its "Explore" button) opens that
-//   link in a new tab.
-// - All other demos: "Explore" does nothing yet (action to be decided).
+// - The real demo link (demo_url) of a live demo is on the detail page, not on the card.
 // (Retired demos never reach this component; the filter removes them.)
 
+import Link from 'next/link'
 import React from 'react'
 
 import type { Demo } from '@/types/demo'
@@ -46,24 +46,11 @@ export function DemoCard({ demo }: Props) {
             {shownIndustries.join(', ')}
             {extraIndustries > 0 && <span className="plus"> +{extraIndustries}</span>}
           </span>
-          {demo.status === 'live' && demo.demo_url ? (
-            // One real link. Its "stretched" class makes it cover the whole card (see site.css),
-            // so clicking anywhere on the card opens it.
-            <a
-              className="btn stretched"
-              href={demo.demo_url}
-              target="_blank"
-              rel="noopener noreferrer"
-              aria-label={`Explore ${demo.name} (opens in a new tab)`}
-            >
-              Explore
-            </a>
-          ) : (
-            // TODO: what "Explore" opens for each demo is still to be decided. For now it does nothing.
-            <button type="button" className="btn" aria-label={`Explore ${demo.name}`}>
-              Explore
-            </button>
-          )}
+          {/* One real link to the demo's detail page. Its "stretched" class makes it cover the
+              whole card (see site.css), so clicking anywhere on the card opens it. */}
+          <Link className="btn stretched" href={`/demos/${demo.slug}`} aria-label={`Explore ${demo.name}`}>
+            Explore
+          </Link>
         </div>
       </div>
     </article>
