@@ -53,10 +53,8 @@ You need: Node.js, pnpm and Docker Desktop (running).
 
    It is safe to run again: demos that already exist are skipped.
 
-7. **Check**: open `http://localhost:3000`. The catalog shows **"Showing 17 of 17 demos"**.
-   - Cash Flow AI Agents is loaded as a **draft**. It is marked "live", and the CMS only publishes a live demo once "clearance confirmed" is ticked.
-   - To show it: in `/admin` go to Demos, open Cash Flow AI Agents, tick **clearance_confirmed** (only if the team has confirmed it) and click **Publish**.
-   - Then the catalog shows **"Showing 18 of 18 demos"**.
+7. **Check**: open `http://localhost:3000`. The catalog shows **"Showing 18 of 18 demos"**.
+   AI Search Engine, Cash Flow AI Agents and Health Intel AI are live: clicking their cards opens the demo page in a new tab.
 
 ---
 
