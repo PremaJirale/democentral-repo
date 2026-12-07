@@ -83,12 +83,13 @@ function DemoLaunch({ demo, className, children }: { demo: Demo; className: stri
   )
 }
 
-/** Eyebrow + heading at the top of a section. */
-function SectionHead({ eyebrow, title }: { eyebrow: string; title: string }) {
+/** Eyebrow + heading (+ an optional short line) at the top of a section. */
+function SectionHead({ eyebrow, title, text }: { eyebrow: string; title: string; text?: string }) {
   return (
     <div className="dp-shead">
       <div className="dp-eyebrow">{eyebrow}</div>
       <h2>{title}</h2>
+      {text && <p>{text}</p>}
     </div>
   )
 }
@@ -255,7 +256,7 @@ export function DemoDetailPage({ demo, detail }: { demo: Demo; detail: DemoDetai
           band(
             <>
               {/* TODO: eyebrow and heading are placeholders (not in the design); confirm with marketing. */}
-              <SectionHead eyebrow="Meet the agents" title="The AI agents" />
+              <SectionHead eyebrow="Meet the agents" title="The AI agents" text={d.agentsIntro} />
               <div {...cardGrid(d.agents!.length)}>
                 {d.agents!.map((a) => (
                   <div key={a.name} className="dp-agent">

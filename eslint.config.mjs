@@ -27,7 +27,17 @@ const eslintConfig = [
     },
   },
   {
-    ignores: ['.next/', 'src/payload-types.ts', 'src/payload-generated-schema.ts'],
+    // New React rules in eslint-config-next 16. Warnings (not errors) for now: they flag code in the
+    // Payload website template (Header, Card, Theme providers), which still works as it is.
+    // Same file pattern as Next's config, because the react-hooks plugin is only loaded for these files.
+    files: ['**/*.{js,jsx,mjs,ts,tsx,mts,cts}'],
+    rules: {
+      'react-hooks/set-state-in-effect': 'warn',
+      'react-hooks/refs': 'warn',
+    },
+  },
+  {
+    ignores: ['.next/','src/payload-types.ts', 'src/payload-generated-schema.ts'],
   },
 ]
 

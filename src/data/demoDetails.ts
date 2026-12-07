@@ -44,6 +44,8 @@ export type DemoDetail = {
   howItWorks: Exactly<Card, 4>
   /** Agents: exactly 4. Only shown (right after How it works) when the demo is tagged "Agentic AI" in the CMS. */
   agents?: Exactly<{ name: string; role: string; text: string }, 4>
+  /** Optional short line under the Agents heading, e.g. when the demo has more agents than the 4 shown. */
+  agentsIntro?: string
   /** 6 KEY FEATURES: exactly 6. */
   features: Exactly<{ icon: DetailIconName; title: string; text: string }, 6>
   /** 7 BUSINESS VALUE: exactly 4. */
@@ -256,6 +258,8 @@ export const DEMO_DETAILS: Record<string, DemoDetail> = {
       { title: 'Get the answer', text: 'A clear answer with citations is shown in the interface.' },
     ],
     // The 4 main agents of the 8 (Router, Profiler, Detective and General Assistant are not shown).
+    // The intro line says so, because the "8 AI agents" stat stays in the product box.
+    agentsIntro: 'Four of the eight specialised agents.',
     agents: [
       { name: 'Analyst Agent', role: 'SQL query generation', text: 'Turns plain-English questions into optimised SQL and runs it against MySQL to get the financial data.' },
       { name: 'Forecaster Agent', role: 'Payment prediction', text: 'Predicts future payments from historical trends using machine learning.' },
