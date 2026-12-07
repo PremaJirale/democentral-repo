@@ -1,6 +1,6 @@
 // One-time import: copies the 18 demos from src/data/demos.ts into the CMS "Demos" collection.
 //
-// Run it once (with the database running):   pnpm payload run src/scripts/import-demos.ts
+// Run it once (with the database running):   pnpm seed:demos
 //
 // - Safe to run again: a demo whose slug is already in the CMS is skipped, never overwritten.
 // - Demos are PUBLISHED, except a 'live' demo without "clearance confirmed":

@@ -1,3 +1,67 @@
+# DemoCentral.ai
+
+The DemoCentral.ai catalog site (`/`) and its Payload CMS (`/admin`).
+The homepage reads its demos from the CMS, so a new database shows **no demo cards** until you load them (step 6 below).
+
+## Setup for a new developer
+
+You need: Node.js, pnpm and Docker Desktop (running).
+
+1. **Create your `.env` file**
+
+   ```bash
+   cp .env.example .env
+   ```
+
+   Open `.env` and fill in your own values:
+   - `DATABASE_URL`: use the same password you choose in step 2, for example
+     `postgres://postgres:YOUR_DB_PASSWORD@127.0.0.1:5432/democentral`
+   - `PAYLOAD_SECRET`, `CRON_SECRET`, `PREVIEW_SECRET`: any long random text (each one different).
+
+   Never commit `.env`. It is in `.gitignore`.
+
+2. **Start Postgres in Docker** (one time; replace `YOUR_DB_PASSWORD` with the password from your `.env`)
+
+   ```bash
+   docker run -d --name democentral-db --restart unless-stopped -e POSTGRES_USER=postgres -e POSTGRES_PASSWORD=YOUR_DB_PASSWORD -e POSTGRES_DB=democentral -p 5432:5432 -v democentral-pgdata:/var/lib/postgresql/data postgres:16
+   ```
+
+   After a computer restart, if the site shows "cannot connect to Postgres", start Docker Desktop and run `docker start democentral-db`.
+
+3. **Install the packages**
+
+   ```bash
+   pnpm install
+   ```
+
+4. **Start the site**
+
+   ```bash
+   pnpm dev
+   ```
+
+   The first start creates the database tables. Wait until `http://localhost:3000/admin` loads.
+
+5. **Create your first admin user**: open `http://localhost:3000/admin` and fill in the "Create first user" form.
+   Do not click "Seed your database" on the dashboard. That button loads the template's sample pages, not our demos.
+
+6. **Load the 18 demos** (keep `pnpm dev` running; use a second terminal)
+
+   ```bash
+   pnpm seed:demos
+   ```
+
+   It is safe to run again: demos that already exist are skipped.
+
+7. **Check**: open `http://localhost:3000`. The catalog shows **"Showing 17 of 17 demos"**.
+   - Cash Flow AI Agents is loaded as a **draft**. It is marked "live", and the CMS only publishes a live demo once "clearance confirmed" is ticked.
+   - To show it: in `/admin` go to Demos, open Cash Flow AI Agents, tick **clearance_confirmed** (only if the team has confirmed it) and click **Publish**.
+   - Then the catalog shows **"Showing 18 of 18 demos"**.
+
+---
+
+_The rest of this file is the original Payload Website Template README._
+
 # Payload Website Template
 
 This is the official [Payload Website Template](https://github.com/payloadcms/payload/blob/3.x/templates/website). Use it to power websites, blogs, or portfolios from small to enterprise. This repo includes a fully-working backend, enterprise-grade admin panel, and a beautifully designed, production-ready website.
